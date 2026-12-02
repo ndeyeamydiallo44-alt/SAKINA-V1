@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rapports — SAKINA Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <header class="entete-admin">
+    <h1>SAKINA — Admin</h1>
+    <button id="bouton-deconnexion" class="bouton-secondaire" type="button">Déconnexion</button>
+  </header>
+
+  <main>
+    <h2 class="titre-admin">Administration</h2>
+
+    <nav class="onglets">
+      <a href="index.html" class="onglet">Tableau de bord</a>
+      <a href="commandes.html" class="onglet">Commandes</a>
+      <a href="produits.html" class="onglet">Produits</a>
+      <a href="stock.html" class="onglet">Stock</a>
+      <a href="approvisionnement.html" class="onglet">Approvisionnements</a>
+      <a href="finances.html" class="onglet">Finances</a>
+      <a href="reservations.html" class="onglet">Réservations</a>
+      <a href="rapports.html" class="onglet" aria-current="page">Rapports</a>
+      <a href="parametres.html" class="onglet">Paramètres</a>
+      <a href="clients.html" class="onglet">Clients</a>
+    </nav>
+
+    <h3 class="titre-page-admin">Activité</h3>
+    <p class="remarque">Les ventes sont comptées à la date de commande, pour les commandes dont le paiement est confirmé.</p>
+    <section id="indicateurs-rapports" class="indicateurs"></section>
+
+    <h3 class="titre-page-admin">Évolutions graphiques</h3>
+<div class="panneaux">
+  <div class="panneau"><h3>Ventes des 7 derniers jours</h3><div id="graph-ventes"></div></div>
+  <div class="panneau"><h3>Répartition des commandes</h3><div id="graph-statuts"></div></div>
+  <div class="panneau"><h3>Produits les plus vendus</h3><div id="graph-top"></div></div>
+</div>
+<div class="panneau" style="margin-bottom: 1.5rem;">
+  <h3>Évolution du chiffre d'affaires (mois en cours)</h3>
+  <div id="graph-evolution"></div>
+</div>
+<h3 class="titre-page-admin">Ventes des 7 derniers jours</h3>
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr><th>Jour</th><th>Commandes payées</th><th>Chiffre d'affaires</th></tr>
+        </thead>
+        <tbody id="corps-jours"></tbody>
+      </table>
+    </div>
+
+    <h3 class="titre-page-admin">Produits les plus vendus</h3>
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr><th>Produit</th><th>Taille</th><th>Quantité vendue</th><th>Chiffre d'affaires</th></tr>
+        </thead>
+        <tbody id="corps-top"></tbody>
+      </table>
+    </div>
+
+    <h3 class="titre-page-admin">Produits peu vendus</h3>
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr><th>Produit</th><th>Taille</th><th>Quantité vendue</th><th>Statut actuel</th></tr>
+        </thead>
+        <tbody id="corps-peu"></tbody>
+      </table>
+    </div>
+
+    <h3 class="titre-page-admin">Commandes annulées et expirées</h3>
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr><th>Numéro</th><th>Client</th><th>Date</th><th>Statut</th></tr>
+        </thead>
+        <tbody id="corps-annulees"></tbody>
+      </table>
+    </div>
+
+    <h3 class="titre-page-admin">Approvisionnements en cours</h3>
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr><th>Demande</th><th>Produit</th><th>Fournisseur</th><th>Reste à recevoir</th><th>Statut</th></tr>
+        </thead>
+        <tbody id="corps-appro-cours"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../js/donnees.js"></script>
+  <script src="../js/stockage.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/rapports-admin.js"></script>
+  <script src="../js/graphiques.js"></script>
+  <script src="../js/graphiques-rapports.js"></script>
+</body>
+</html>
+

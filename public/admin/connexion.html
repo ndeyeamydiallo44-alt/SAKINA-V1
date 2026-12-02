@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion administration — SAKINA</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="page-connexion">
+
+  <main>
+    <section class="carte-connexion">
+      <h1 class="logo-admin">SAKINA</h1>
+      <h2>Espace administration</h2>
+
+      <form id="formulaire-connexion" class="formulaire" novalidate>
+        <label for="mot-de-passe">Mot de passe</label>
+        <input type="password" id="mot-de-passe" name="mot-de-passe" required autocomplete="current-password">
+
+        <p id="erreur-connexion" class="message-erreur" role="alert" hidden></p>
+
+        <button type="submit" class="bouton">Se connecter</button>
+      </form>
+
+      <p class="remarque">Accès réservé à la propriétaire de la boutique.</p>
+    </section>
+  </main>
+
+  <script src="../js/donnees.js"></script>
+  <script src="../js/stockage.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

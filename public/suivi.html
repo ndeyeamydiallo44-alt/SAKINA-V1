@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suivre ma commande — SAKINA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a href="index.html" class="logo"><h1>SAKINA</h1></a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="panier.html">Panier</a>
+      <a href="suivi.html" aria-current="page">Suivre ma commande</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="titre-page">Suivre ma commande</h2>
+
+    <form id="formulaire-suivi" class="formulaire" novalidate>
+      <p>Entrez votre numéro de commande et le téléphone utilisé lors de la commande.</p>
+
+      <label for="numero-commande">Numéro de commande *</label>
+      <input type="text" id="numero-commande" name="numero" required>
+
+      <label for="telephone-suivi">Téléphone *</label>
+      <input type="tel" id="telephone-suivi" name="telephone" required>
+
+      <p id="message-erreur-suivi" class="message-erreur" role="alert" hidden></p>
+
+      <button type="submit" class="bouton">Voir le suivi</button>
+    </form>
+
+    <!-- Rempli par js/suivi.js après vérification -->
+    <section id="resultat-suivi" class="resultat-suivi" hidden></section>
+  </main>
+
+  <footer class="pied">
+    <p>SAKINA — Boutique en ligne</p>
+    <p><a href="suivi.html">Suivre ma commande</a></p>
+  </footer>
+
+   <script src="js/stockage.js"></script>
+  <script src="js/suivi.js"></script>
+</body>
+</html>

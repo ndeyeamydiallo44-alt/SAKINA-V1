@@ -1,0 +1,989 @@
+﻿/* =========================================================
+   SAKINA — Feuille de style de la boutique publique
+   Identité V1 : vert et or
+   (Le passage au beige et blanc se fera en changeant
+   uniquement les variables ci-dessous)
+   ========================================================= */
+
+/* ---------- 1. Variables : les couleurs à un seul endroit ---------- */
+:root {
+  --violet: #BDA18A;
+  --violet-fonce: #A88B72;
+  --violet-clair: #E8D5CC;
+  --or: #ffffff;
+  --or-clair: #f5ecc8;
+  --texte: #222222;
+  --gris: #666666;
+  --blanc: #ffffff;
+  --rouge: #a12b2b;
+
+  --stock-fond: #d4edda;   --stock-texte: #155724;
+  --epuise-fond: #f8d7da;  --epuise-texte: #721c24;
+  --commande-fond: #fff3cd; --commande-texte: #856404;
+
+  --rayon: 14px;
+  --ombre: 0 4px 16px rgba(51, 25, 90, 0.08);
+
+  /* Alias : les règles existantes gardent leurs anciens noms */
+  --vert: var(--violet);
+  --vert-fonce: var(--violet-fonce);
+  --vert-clair: var(--violet-clair);
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--texte);
+  background: var(--vert-clair);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;              /* pousse le pied de page vers le bas */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+  color: var(--vert);
+}
+
+a {
+  color: var(--vert);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ---------- 3. En-tête ---------- */
+.entete {
+  background: var(--vert);
+  color: #000000;
+  padding: 0.8rem 1.2rem;
+  display: flex;
+  flex-wrap: wrap;      /* sur petit écran, la navigation passe à la ligne */
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  border-bottom: 3px solid #ffffff;
+}
+
+.logo {
+  text-decoration: none;
+}
+
+.logo h1 {
+  margin: 0;
+  color: #000000;
+  font-size: 1.6rem;
+  letter-spacing: 0.15em;
+}
+
+.entete nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.entete nav a {
+  color: #000000;
+  text-decoration: none;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+}
+
+.entete nav a:hover,
+.entete nav a[aria-current="page"] {
+  color: #000000;
+  background: var(--vert-fonce);
+}
+
+/* ---------- 4. Titres de page et sections ---------- */
+.titre-page {
+  margin: 1.2rem 0;
+  font-size: 1.6rem;
+}
+
+.titre-section {
+  margin: 2rem 0 1rem;
+  font-size: 1.3rem;
+  border-left: 5px solid #ffffff;
+  padding-left: 0.6rem;
+}
+
+/* ---------- 5. Accueil ---------- */
+.accroche {
+  background: var(--vert);
+  color: #000000;
+  text-align: center;
+  padding: 2.5rem 1.2rem;
+  border-radius: var(--rayon);
+  margin-bottom: 1.5rem;
+}
+
+.accroche h2 {
+  color: #000000;
+  font-size: 1.7rem;
+}
+
+.bouton {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--vert-fonce);
+  font-weight: bold;
+  text-decoration: none;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.bouton:hover {
+  background: #b38f1f;
+  color: #000000;
+}
+
+.bouton:disabled {
+  background: #cccccc;
+  color: #666666;
+  cursor: not-allowed;
+}
+
+.infos-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.infos-grille article {
+  background: var(--blanc);
+  padding: 1rem;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  border-top: 4px solid #ffffff;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.categories a {
+  background: var(--blanc);
+  border: 2px solid #ffffff;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  text-decoration: none;
+  color: var(--vert);
+}
+
+/* ---------- 6. Barre d'outils du catalogue ---------- */
+.barre-outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.barre-outils input,
+.barre-outils select {
+  flex: 1 1 180px;      /* chaque champ prend au moins 180px, puis s'adapte */
+  padding: 0.6rem;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  font-size: 1rem;
+  background: var(--blanc);
+}
+
+/* ---------- 7. Grille et cartes produit ---------- */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+
+.carte {
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  border-top: 4px solid #ffffff;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.carte h2,
+.carte h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.carte .prix {
+  font-weight: bold;
+  margin: 0;
+}
+
+.carte .categorie {
+  color: var(--gris);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Les trois statuts de disponibilité */
+.statut {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.statut.en-stock {
+  background: var(--stock-fond);
+  color: var(--stock-texte);
+}
+
+.statut.epuise {
+  background: var(--epuise-fond);
+  color: var(--epuise-texte);
+}
+
+.statut.sur-commande {
+  background: var(--commande-fond);
+  color: var(--commande-texte);
+}
+
+.message-vide {
+  text-align: center;
+  color: var(--gris);
+  padding: 2rem 0;
+}
+
+/* ---------- 8. Fiche produit ---------- */
+.fiche-produit {
+  display: grid;
+  grid-template-columns: 1fr;   /* téléphone : une colonne */
+  gap: 1.5rem;
+  background: var(--blanc);
+  padding: 1rem;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+.fiche-photo img {
+  width: 100%;
+  border-radius: var(--rayon);
+  background: var(--vert-clair);
+}
+
+.fiche-infos h2 {
+  font-size: 1.6rem;
+  margin: 0.2rem 0;
+}
+
+.fiche-infos .categorie {
+  color: var(--gris);
+  margin: 0;
+}
+
+.fiche-infos .reference {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.fiche-infos .prix {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--vert);
+}
+
+.variantes {
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  padding: 0.8rem;
+  margin: 1rem 0;
+}
+
+.variantes legend {
+  font-weight: bold;
+  padding: 0 0.4rem;
+}
+
+.variante {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.3rem;
+  padding: 0.4rem 0.7rem;
+  border: 2px solid var(--vert);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.variante.selectionnee {
+  background: var(--vert);
+  color: #000000;
+}
+
+.variante.indisponible {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.delai {
+  background: var(--commande-fond);
+  color: var(--commande-texte);
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+}
+
+.message-erreur {
+  background: var(--epuise-fond);
+  color: var(--epuise-texte);
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+}
+
+.lien-retour {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+input[type="number"] {
+  width: 90px;
+  padding: 0.5rem;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+}
+
+/* ---------- 9. Panier ---------- */
+.tableau-panier {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--blanc);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  box-shadow: var(--ombre);
+}
+
+.tableau-panier th,
+.tableau-panier td {
+  padding: 0.7rem;
+  text-align: left;
+  border-bottom: 1px solid var(--vert-clair);
+}
+
+.tableau-panier th {
+  background: var(--vert);
+  color: #000000;
+}
+
+.recapitulatif {
+  background: var(--blanc);
+  padding: 1rem;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  margin-top: 1rem;
+  border-top: 4px solid #ffffff;
+}
+
+.total {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--vert);
+}
+
+.remarque {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.avertissement {
+  background: var(--commande-fond);
+  color: var(--commande-texte);
+  padding: 0.6rem 0.8rem;
+  border-radius: 6px;
+  margin-top: 1rem;
+}
+
+/* ---------- 10. Formulaires (commande et suivi) ---------- */
+.formulaire {
+  background: var(--blanc);
+  padding: 1.2rem;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.formulaire fieldset {
+  border: 2px solid var(--or-clair);
+  border-radius: 6px;
+  padding: 0.8rem;
+  margin: 0.5rem 0;
+}
+
+.formulaire legend {
+  font-weight: bold;
+  color: var(--vert);
+  padding: 0 0.4rem;
+}
+
+.formulaire label {
+  font-weight: bold;
+  margin-top: 0.4rem;
+}
+
+.formulaire input[type="text"],
+.formulaire input[type="tel"],
+.formulaire select,
+.formulaire textarea {
+  width: 100%;
+  padding: 0.6rem;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.formulaire .choix {
+  font-weight: normal;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.formulaire button {
+  align-self: flex-start;
+  margin-top: 0.8rem;
+}
+
+.resultat-suivi {
+  background: var(--blanc);
+  padding: 1rem;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  margin-top: 1.2rem;
+  max-width: 640px;
+  border-left: 5px solid #ffffff;
+}
+
+/* ---------- 11. Pied de page ---------- */
+.pied {
+  background: var(--vert-fonce);
+  color: var(--or-clair);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+.pied a {
+  color: #000000;
+}
+
+/* ---------- 12. Adaptation aux écrans plus grands ---------- */
+/* Tablette */
+@media (min-width: 640px) {
+  .fiche-produit {
+    grid-template-columns: 1fr 1fr;   /* photo à gauche, infos à droite */
+    padding: 1.5rem;
+  }
+
+  .logo h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Ordinateur */
+@media (min-width: 1024px) {
+  .grille {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+/* Téléphone : le tableau du panier devient lisible */
+@media (max-width: 639px) {
+  .tableau-panier th:nth-child(4),
+  .tableau-panier td:nth-child(4),
+  .tableau-panier th:nth-child(6),
+  .tableau-panier td:nth-child(6) {
+    display: none;   /* on masque les colonnes secondaires sur petit écran */
+  }
+}
+/* ---------- Fiche produit : finitions ---------- */
+
+.fiche-produit {
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+.photo-vide {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: linear-gradient(135deg, var(--vert-clair), var(--or-clair));
+  border: 2px dashed #ffffff;
+  border-radius: var(--rayon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vert);
+  font-weight: bold;
+}
+
+.photo-vide::after {
+  content: "Photo à venir";
+}
+
+.fiche-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.fiche-infos h2 {
+  color: var(--vert-fonce);
+}
+
+.fiche-infos label {
+  font-weight: bold;
+  color: var(--vert);
+}
+
+.variantes {
+  border: none;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.variantes legend {
+  font-size: 1rem;
+  color: var(--vert);
+  margin-bottom: 0.6rem;
+  padding: 0;
+}
+
+#variantes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.variante {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  min-width: 130px;
+  padding: 0.6rem 0.9rem;
+  background: var(--blanc);
+  color: var(--texte);
+  font: inherit;
+  font-weight: bold;
+  border: 2px solid var(--vert);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  margin: 0;
+}
+
+.variante:hover:not(:disabled) {
+  border-color: #000000;
+}
+
+.variante.selectionnee {
+  background: var(--vert);
+  color: #000000;
+  border-color: #000000;
+}
+
+.variante:disabled {
+  background: #f0f0f0;
+  color: #888;
+  border-color: #ccc;
+  cursor: not-allowed;
+}
+
+.variante .statut {
+  font-size: 0.75rem;
+}
+
+#quantite {
+  width: 90px;
+  padding: 0.5rem;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+#bouton-ajouter {
+  width: 100%;
+  margin-top: 0.8rem;
+  padding: 0.9rem;
+  font-size: 1.05rem;
+}
+
+.lien-retour {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+/* ---------- Frise de suivi de commande ---------- */
+
+.trajet {
+  --progression: 0;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+.trajet::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 8%;
+  right: 8%;
+  height: 4px;
+  background: var(--or-clair);
+  z-index: 0;
+}
+
+.trajet::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 8%;
+  width: calc((100% - 16%) * var(--progression));
+  height: 4px;
+  background: var(--vert);
+  z-index: 0;
+  transition: width 0.4s ease;
+}
+
+.etape {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.pastille {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--blanc);
+  border: 3px solid var(--or-clair);
+  color: var(--gris);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.etape.fait .pastille {
+  background: var(--vert);
+  border-color: var(--vert);
+  color: #000000;
+}
+
+.etape.en-cours .pastille {
+  background: var(--blanc);
+  border-color: #000000;
+  color: var(--vert-fonce);
+  box-shadow: 0 0 0 5px rgba(201, 162, 39, 0.25);
+}
+
+.etiquette {
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: var(--gris);
+}
+
+.etape.fait .etiquette,
+.etape.en-cours .etiquette {
+  color: var(--vert-fonce);
+  font-weight: bold;
+}
+
+@media (max-width: 639px) {
+  .trajet {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .trajet::before {
+    top: 18px;
+    bottom: 18px;
+    left: 16px;
+    right: auto;
+    width: 4px;
+    height: auto;
+  }
+
+  .trajet::after {
+    top: 18px;
+    left: 16px;
+    width: 4px;
+    height: calc((100% - 36px) * var(--progression));
+  }
+
+  .etape {
+    flex-direction: row;
+    text-align: left;
+    gap: 0.8rem;
+  }
+}
+/* ---------- Photos produits ---------- */
+.carte-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.photo-vide.avec-photo {
+  background-size: cover;
+  background-position: center;
+  border-style: solid;
+}
+
+.photo-vide.avec-photo::after {
+  content: none;
+}
+
+.apercu-photo {
+  max-width: 200px;
+  border-radius: 8px;
+  border: 2px solid #ffffff;
+}
+
+
+
+
+
+/* ---------- Boutons : fond or, texte noir ---------- */
+.bouton,
+.bouton-secondaire {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.4rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.bouton:hover,
+.bouton-secondaire:hover {
+  background: #b38f1f;
+}
+
+.bouton:disabled {
+  background: #d9d9d9;
+  color: #666666;
+  cursor: not-allowed;
+}
+
+
+
+
+
+/* ---------- Présentation : boutique attractive (palette beige, noir, blanc) ---------- */
+
+body {
+  background: #E8D5CC;
+  color: #000000;
+}
+
+/* En-tête */
+.entete {
+  background: #BDA18A;
+  color: #000000;
+  padding: 1rem 2rem;
+  border-bottom: none;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.logo h1 {
+  color: #000000;
+  letter-spacing: 0.25em;
+  font-size: 1.7rem;
+}
+
+.entete nav a {
+  color: #000000;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.entete nav a:hover,
+.entete nav a[aria-current="page"] {
+  background: #ffffff;
+}
+
+/* Titres : noirs pour être lisibles sur le beige */
+h1, h2, h3 {
+  color: #000000;
+}
+
+.titre-page {
+  font-size: 2rem;
+  font-weight: 800;
+  margin: 1.6rem 0 1.2rem;
+}
+
+/* Accueil */
+.accroche {
+  background: #ffffff;
+  color: #000000;
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+.accroche h2 {
+  color: #000000;
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.accroche p {
+  color: #333333;
+  font-size: 1.05rem;
+}
+
+/* Barre de recherche et filtres : une pilule blanche */
+.barre-outils {
+  background: #ffffff;
+  padding: 0.8rem;
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  gap: 0.5rem;
+}
+
+.barre-outils input,
+.barre-outils select {
+  border: none;
+  background: #f7f1ec;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+}
+
+.barre-outils input:focus,
+.barre-outils select:focus {
+  outline: 2px solid #A88B72;
+}
+
+/* Cartes produit : elles se détachent du fond et se soulèvent au survol */
+.grille {
+  gap: 1.5rem;
+}
+
+.carte {
+  background: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 1.2rem;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.carte:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.12);
+}
+
+.carte h2 {
+  color: #000000;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.carte .categorie {
+  display: inline-block;
+  align-self: flex-start;
+  background: #E8D5CC;
+  color: #000000;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.carte .prix {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #000000;
+}
+
+.carte > div {
+  font-size: 0.92rem;
+  color: #222222;
+}
+
+/* Boutons : fond beige, texte noir, bien visibles */
+.carte .bouton,
+.bouton {
+  margin-top: auto;
+  text-align: center;
+  background: #BDA18A;
+  color: #000000;
+  border-radius: 999px;
+  padding: 0.7rem 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.carte .bouton:hover,
+.bouton:hover {
+  background: #A88B72;
+  color: #000000;
+}
+
+/* Pied de page */
+.pied {
+  background: #A88B72;
+  color: #000000;
+}
+
+.pied a {
+  color: #000000;
+  font-weight: 600;
+}
+
+
+

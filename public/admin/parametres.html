@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres — SAKINA Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <header class="entete-admin">
+    <h1>SAKINA — Admin</h1>
+    <button id="bouton-deconnexion" class="bouton-secondaire" type="button">Déconnexion</button>
+  </header>
+
+  <main>
+    <h2 class="titre-admin">Administration</h2>
+
+    <nav class="onglets">
+      <a href="index.html" class="onglet">Tableau de bord</a>
+      <a href="commandes.html" class="onglet">Commandes</a>
+      <a href="produits.html" class="onglet">Produits</a>
+      <a href="stock.html" class="onglet">Stock</a>
+      <a href="approvisionnement.html" class="onglet">Approvisionnements</a>
+      <a href="finances.html" class="onglet">Finances</a>
+      <a href="reservations.html" class="onglet">Réservations</a>
+      <a href="rapports.html" class="onglet">Rapports</a>
+      <a href="parametres.html" class="onglet" aria-current="page">Paramètres</a>
+      <a href="clients.html" class="onglet">Clients</a>
+    </nav>
+
+    <h3 class="titre-page-admin">Graphiques des évolutions</h3>
+    <p class="remarque">Choisissez la forme de chaque graphique. Les changements s'appliquent à la page Rapports dès l'enregistrement.</p>
+
+    <form id="formulaire-parametres" class="formulaire" novalidate>
+      <label for="p-ventes">Évolution des ventes (7 derniers jours)</label>
+      <select id="p-ventes"></select>
+
+      <label for="p-statuts">Répartition des commandes par statut</label>
+      <select id="p-statuts"></select>
+
+      <label for="p-top">Produits les plus vendus</label>
+      <select id="p-top"></select>
+
+      <label class="choix">
+        <input type="checkbox" id="p-valeurs">
+        Afficher les valeurs sur les graphiques
+      </label>
+
+      <p id="message-parametres" class="avertissement" hidden></p>
+
+      <div class="actions">
+        <button type="submit" class="bouton">Enregistrer</button>
+        <button id="bouton-reinitialiser" class="bouton-secondaire" type="button">Réglages par défaut</button>
+      </div>
+    </form>
+
+    <h3 class="titre-page-admin">Aperçu : répartition par statut</h3>
+    <div class="panneau">
+      <div id="apercu-graphique"></div>
+    </div>
+  </main>
+
+  <script src="../js/donnees.js"></script>
+  <script src="../js/stockage.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/graphiques.js"></script>
+  <script src="../js/graphiques-rapports.js"></script>
+  <script src="../js/parametres-admin.js"></script>
+</body>
+</html>

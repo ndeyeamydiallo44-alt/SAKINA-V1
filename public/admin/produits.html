@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produits — SAKINA Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <header class="entete-admin">
+    <h1>SAKINA — Admin</h1>
+    <button id="bouton-deconnexion" class="bouton-secondaire" type="button">Déconnexion</button>
+  </header>
+
+  <main>
+    <h2 class="titre-admin">Administration</h2>
+
+    <nav class="onglets">
+      <a href="index.html" class="onglet">Tableau de bord</a>
+      <a href="commandes.html" class="onglet">Commandes</a>
+      <a href="produits.html" class="onglet" aria-current="page">Produits</a>
+      <a href="stock.html" class="onglet">Stock</a>
+      <a href="approvisionnement.html" class="onglet">Approvisionnements</a>
+      <a href="finances.html" class="onglet">Finances</a>
+      <a href="reservations.html" class="onglet">Réservations</a>
+      <a href="rapports.html" class="onglet">Rapports</a>
+      <a href="parametres.html" class="onglet">Paramètres</a>
+      <a href="clients.html" class="onglet">Clients</a>
+    </nav>
+
+    <div class="actions">
+      <label for="choix-produit">Produit :</label>
+      <select id="choix-produit"></select>
+      <button id="bouton-nouveau" class="bouton" type="button">+ Nouveau produit</button>
+    </div>
+
+    <h3 id="titre-formulaire" class="titre-page-admin">Modifier un produit</h3>
+
+    <p id="message-produits" class="message-erreur" role="alert" hidden></p>
+
+    <form id="formulaire-produit" class="formulaire" novalidate>
+
+      <label for="p-nom">Nom du produit</label>
+      <input type="text" id="p-nom" required>
+
+      <label for="p-reference">Référence</label>
+      <input type="text" id="p-reference" required>
+
+      <label for="p-categorie">Catégorie</label>
+      <input type="text" id="p-categorie" list="categories" required>
+      <datalist id="categories"></datalist>
+
+      <label for="p-prix">Prix de vente (FCFA)</label>
+      <input type="number" id="p-prix" min="0" required>
+
+      <label for="p-achat">Prix d'achat (FCFA) : pour le calcul du bénéfice</label>
+      <input type="number" id="p-achat" min="0">
+
+      <label for="p-description">Description</label>
+      <textarea id="p-description" rows="3"></textarea>
+
+      <label for="p-photo">Photo du produit</label>
+      <input type="file" id="p-photo" accept="image/*">
+      <img id="apercu-photo" class="apercu-photo" alt="Aperçu de la photo" hidden>
+
+      <!-- Visible seulement pour un nouveau produit -->
+      <div id="bloc-tailles" hidden>
+        <label for="p-tailles">Tailles, séparées par des virgules (ex. S, M, L)</label>
+        <input type="text" id="p-tailles">
+      </div>
+
+      <label class="choix">
+        <input type="checkbox" id="p-archive">
+        Archiver ce produit (il disparaît de la boutique, son historique est conservé)
+      </label>
+
+      <!-- Visible seulement pour un produit existant -->
+      <fieldset id="bloc-variantes">
+        <legend>Variantes et stock</legend>
+        <div id="p-variantes"></div>
+      </fieldset>
+
+      <button type="submit" class="bouton">Enregistrer</button>
+    </form>
+  </main>
+
+  <script src="../js/donnees.js"></script>
+  <script src="../js/stockage.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/produits-admin.js"></script>
+</body>
+
+
+

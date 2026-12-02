@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panier — SAKINA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a href="index.html" class="logo"><h1>SAKINA</h1></a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="panier.html" aria-current="page">Panier</a>
+      <a href="suivi.html">Suivre ma commande</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="titre-page">Mon panier</h2>
+
+    <p id="panier-vide" class="message-vide" hidden>Votre panier est vide.</p>
+
+    <!-- Rempli par js/panier.js -->
+    <section id="panier" class="panier">
+      <table class="tableau-panier">
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Variante</th>
+            <th>Prix unitaire</th>
+            <th>Quantité</th>
+            <th>Sous-total</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="lignes-panier"></tbody>
+      </table>
+
+      <p id="avertissement-approvisionnement" class="avertissement" hidden>
+        Certains articles sont à approvisionner : leur délai est indiqué ci-dessus.
+      </p>
+
+      <div class="recapitulatif">
+        <p>Frais de livraison : <span id="frais-livraison">à calculer</span></p>
+        <p class="total">Total : <span id="total-panier">0</span> FCFA</p>
+        <p class="remarque">Le panier ne réserve pas les articles. La réservation commence après validation de la commande.</p>
+        <a href="commande.html" class="bouton" id="bouton-commander">Passer la commande</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>SAKINA — Boutique en ligne</p>
+    <p><a href="suivi.html">Suivre ma commande</a></p>
+  </footer>
+
+   <script src="js/donnees.js"></script>
+  <script src="js/stockage.js"></script>
+  <script src="js/panier.js"></script>
+</body>
+</html>

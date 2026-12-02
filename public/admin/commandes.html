@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commandes — SAKINA Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <header class="entete-admin">
+    <h1>SAKINA — Admin</h1>
+    <nav class="onglets">
+  <a href="index.html" class="onglet">Tableau de bord</a>
+  <a href="commandes.html" class="onglet" aria-current="page">Commandes</a>
+  <a href="produits.html" class="onglet">Produits</a>
+  <a href="stock.html" class="onglet">Stock</a>
+  <a href="approvisionnement.html" class="onglet">Approvisionnements</a>
+  <a href="finances.html" class="onglet">Finances</a>
+  <a href="reservations.html" class="onglet">Réservations</a>
+  <a href="rapports.html" class="onglet">Rapports</a>
+  <a href="parametres.html" class="onglet">Paramètres</a>
+  <a href="clients.html" class="onglet">Clients</a>
+</nav>
+    <button id="bouton-deconnexion" class="bouton-secondaire" type="button">Déconnexion</button>
+  </header>
+
+  <main>
+    <p id="message-admin" class="message-erreur" role="alert" hidden></p>
+    <h2 class="titre-page-admin">Commandes</h2>
+    <p class="remarque">Cliquez sur un numéro pour voir la commande et agir dessus.</p>
+
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Client</th>
+            <th>Total</th>
+            <th>Paiement</th>
+            <th>Statut</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="corps-commandes"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../js/donnees.js"></script>
+  <script src="../js/stockage.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/commandes-admin.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

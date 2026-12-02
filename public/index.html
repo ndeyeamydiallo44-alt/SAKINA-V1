@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAKINA — Boutique en ligne</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a href="index.html" class="logo"><h1>SAKINA</h1></a>
+    <nav>
+      <a href="index.html" aria-current="page">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="panier.html">Panier</a>
+      <a href="suivi.html">Suivre ma commande</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="accroche">
+      <h2>Commandez en ligne, à tout moment</h2>
+      <p>Consultez le catalogue, réservez vos articles et suivez votre commande sans attendre une réponse.</p>
+      <a href="catalogue.html" class="bouton">Voir le catalogue</a>
+    </section>
+
+    <section>
+      <h2 class="titre-section">Nouveautés</h2>
+      <!-- Rempli par le JavaScript (js/catalogue.js) -->
+      <div id="nouveautes" class="grille"></div>
+    </section>
+
+    <section>
+      <h2 class="titre-section">Catégories</h2>
+      <!-- Rempli par le JavaScript -->
+      <div id="categories" class="categories"></div>
+    </section>
+
+    <section class="infos">
+      <h2 class="titre-section">Commander, payer, recevoir</h2>
+      <div class="infos-grille">
+        <article>
+          <h3>Commander</h3>
+          <p>Choisissez votre taille et votre quantité, puis validez votre panier.</p>
+        </article>
+        <article>
+          <h3>Payer</h3>
+          <p>Les moyens de paiement acceptés et leurs modalités sont affichés avant validation.</p>
+        </article>
+        <article>
+          <h3>Récupérer</h3>
+          <p>Livraison ou retrait selon le mode choisi. Les délais sont indiqués à chaque commande.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>SAKINA — Boutique en ligne</p>
+    <p><a href="suivi.html">Suivre ma commande</a></p>
+  </footer>
+
+   <script src="js/donnees.js"></script>
+  <script src="js/stockage.js"></script>
+  <script src="js/catalogue.js"></script>
+</body>
+</body>
+</html>

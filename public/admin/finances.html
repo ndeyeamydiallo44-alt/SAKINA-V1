@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dépenses et finances — SAKINA Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <header class="entete-admin">
+    <h1>SAKINA — Admin</h1>
+    <button id="bouton-deconnexion" class="bouton-secondaire" type="button">Déconnexion</button>
+  </header>
+
+  <main>
+    <h2 class="titre-admin">Administration</h2>
+
+    <nav class="onglets">
+      <a href="index.html" class="onglet">Tableau de bord</a>
+      <a href="commandes.html" class="onglet">Commandes</a>
+      <a href="produits.html" class="onglet">Produits</a>
+      <a href="stock.html" class="onglet">Stock</a>
+      <a href="finances.html" class="onglet" aria-current="page">Finances</a>
+      <a href="reservations.html" class="onglet">Réservations</a>
+      <a href="rapports.html" class="onglet">Rapports</a>
+      <a href="parametres.html" class="onglet">Paramètres</a>
+      <a href="clients.html" class="onglet">Clients</a>
+    </nav>
+
+    <h3 class="titre-page-admin">Résultat commercial</h3>
+    <p class="remarque">Le bénéfice brut compare le chiffre d'affaires des ventes payées au coût d'achat des articles vendus. Acheter de la marchandise n'est pas une charge tant qu'elle n'est pas vendue.</p>
+
+    <section id="indicateurs-finances" class="indicateurs"></section>
+
+    <p id="avertissement-finances" class="avertissement" hidden></p>
+
+    <h3 class="titre-page-admin">Enregistrer une dépense</h3>
+    <p id="message-finances" class="message-erreur" role="alert" hidden></p>
+
+    <form id="formulaire-depense" class="formulaire" novalidate>
+      <label for="d-date">Date</label>
+      <input type="date" id="d-date" required>
+
+      <label for="d-categorie">Catégorie</label>
+      <select id="d-categorie"></select>
+
+      <label for="d-montant">Montant (FCFA)</label>
+      <input type="number" id="d-montant" min="1" required>
+
+      <label for="d-libelle">Description (facultatif)</label>
+      <input type="text" id="d-libelle">
+
+      <button type="submit" class="bouton">Enregistrer la dépense</button>
+    </form>
+
+    <h3 class="titre-page-admin">Dépenses enregistrées</h3>
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Catégorie</th>
+            <th>Description</th>
+            <th>Montant</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="corps-depenses"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../js/donnees.js"></script>
+  <script src="../js/stockage.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/finances-admin.js"></script>
+</body>
+</html>
+
+

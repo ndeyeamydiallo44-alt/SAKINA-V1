@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commander — SAKINA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a href="index.html" class="logo"><h1>SAKINA</h1></a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="panier.html">Panier</a>
+      <a href="suivi.html">Suivre ma commande</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="titre-page">Finaliser ma commande</h2>
+
+    <form id="formulaire-commande" class="formulaire" novalidate>
+
+      <fieldset>
+        <legend>Mes coordonnées</legend>
+
+        <label for="nom">Nom et prénom *</label>
+        <input type="text" id="nom" name="nom" required autocomplete="name">
+
+        <label for="telephone">Numéro de téléphone *</label>
+        <input type="tel" id="telephone" name="telephone" required autocomplete="tel">
+      </fieldset>
+
+      <fieldset>
+        <legend>Mode de récupération *</legend>
+
+        <label class="choix">
+          <input type="radio" name="mode" value="retrait" checked>
+          Retrait sur place
+        </label>
+
+        <label class="choix">
+          <input type="radio" name="mode" value="livraison">
+          Livraison
+        </label>
+
+        <!-- Affiché seulement si « Livraison » est choisi -->
+        <div id="bloc-adresse" hidden>
+          <label for="adresse">Adresse de livraison *</label>
+          <input type="text" id="adresse" name="adresse" autocomplete="street-address">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Moyen de paiement *</legend>
+        <!-- Liste remplie par js/commande.js -->
+        <select id="paiement" name="paiement" required>
+          <option value="">Choisir...</option>
+        </select>
+      </fieldset>
+
+      <fieldset>
+        <legend>Récapitulatif</legend>
+        <div id="recapitulatif" class="recapitulatif"></div>
+        <p class="total">Montant total : <span id="total-commande">0</span> FCFA</p>
+        <p class="remarque">Les stocks sont vérifiés par le serveur au moment de la validation. Vous disposez de 2 heures pour régler votre commande.</p>
+      </fieldset>
+
+      <label for="instructions">Instructions particulières (facultatif)</label>
+      <textarea id="instructions" name="instructions" rows="3"></textarea>
+
+      <p id="message-erreur-commande" class="message-erreur" role="alert" hidden></p>
+
+      <button type="submit" class="bouton" id="bouton-valider">Valider la commande</button>
+    </form>
+  </main>
+
+  <footer class="pied">
+    <p>SAKINA — Boutique en ligne</p>
+    <p><a href="suivi.html">Suivre ma commande</a></p>
+  </footer>
+
+  <script src="js/stockage.js"></script>
+  <script src="js/donnees.js"></script>
+  <script src="js/commande.js"></script>
+</body>
+</html>

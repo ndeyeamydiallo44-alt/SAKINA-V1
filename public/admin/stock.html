@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock — SAKINA Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <header class="entete-admin">
+    <h1>SAKINA — Admin</h1>
+    <button id="bouton-deconnexion" class="bouton-secondaire" type="button">Déconnexion</button>
+  </header>
+
+  <main>
+    <h2 class="titre-admin">Administration</h2>
+
+    <nav class="onglets">
+      <a href="index.html" class="onglet">Tableau de bord</a>
+      <a href="commandes.html" class="onglet">Commandes</a>
+      <a href="produits.html" class="onglet">Produits</a>
+      <a href="stock.html" class="onglet" aria-current="page">Stock</a>
+      <a href="approvisionnement.html" class="onglet">Approvisionnements</a>
+      <a href="finances.html" class="onglet">Finances</a>
+      <a href="reservations.html" class="onglet">Réservations</a>
+      <a href="rapports.html" class="onglet">Rapports</a>
+      <a href="parametres.html" class="onglet">Paramètres</a>
+      <a href="clients.html" class="onglet">Clients</a>
+    </nav>
+
+    <h3 class="titre-page-admin">État du stock</h3>
+    <p class="remarque">Disponible = stock physique − réservations en cours. Une commande payée sort du stock physique.</p>
+
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr>
+            <th>Produit</th>
+            <th>Taille</th>
+            <th>Statut</th>
+            <th>Physique</th>
+            <th>Réservé</th>
+            <th>Disponible</th>
+            <th>Seuil</th>
+            <th>Alerte</th>
+          </tr>
+        </thead>
+        <tbody id="corps-stock"></tbody>
+      </table>
+    </div>
+
+    <h3 class="titre-page-admin">Enregistrer un mouvement</h3>
+    <p id="message-stock" class="message-erreur" role="alert" hidden></p>
+
+    <form id="formulaire-mouvement" class="formulaire" novalidate>
+      <label for="m-variante">Produit et taille</label>
+      <select id="m-variante"></select>
+
+      <label for="m-type">Type de mouvement</label>
+      <select id="m-type">
+        <option value="entree">Entrée (réception de marchandise)</option>
+        <option value="sortie">Sortie (retrait manuel)</option>
+        <option value="perte">Perte ou casse</option>
+      </select>
+
+      <label for="m-quantite">Quantité</label>
+      <input type="number" id="m-quantite" min="1">
+
+      <label for="m-motif">Motif (facultatif)</label>
+      <input type="text" id="m-motif">
+
+      <button type="submit" class="bouton">Enregistrer le mouvement</button>
+    </form>
+
+    <h3 class="titre-page-admin">Seuil d'alerte</h3>
+    <form id="formulaire-seuil" class="formulaire" novalidate>
+      <label for="s-variante">Produit et taille</label>
+      <select id="s-variante"></select>
+
+      <label for="s-valeur">Alerter quand le disponible atteint</label>
+      <input type="number" id="s-valeur" min="0">
+
+      <button type="submit" class="bouton">Enregistrer le seuil</button>
+    </form>
+
+    <h3 class="titre-page-admin">Derniers mouvements</h3>
+    <ul id="historique-stock"></ul>
+  </main>
+
+  <script src="../js/donnees.js"></script>
+  <script src="../js/stockage.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/stock-admin.js"></script>
+</body>
+</html>
+
+
+

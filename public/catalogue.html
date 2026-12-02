@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue — SAKINA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a href="index.html" class="logo"><h1>SAKINA</h1></a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html" aria-current="page">Catalogue</a>
+      <a href="panier.html">Panier</a>
+      <a href="suivi.html">Suivre ma commande</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="titre-page">Notre catalogue</h2>
+
+    <section class="barre-outils">
+      <input type="search" id="recherche" placeholder="Rechercher par nom ou référence...">
+
+      <select id="filtre-categorie">
+        <option value="">Toutes les catégories</option>
+      </select>
+
+      <select id="filtre-disponibilite">
+        <option value="">Toutes disponibilités</option>
+        <option value="en-stock">En stock</option>
+        <option value="sur-commande">Sur commande</option>
+        <option value="epuise">Épuisé</option>
+      </select>
+
+      <select id="tri">
+        <option value="nouveautes">Nouveautés</option>
+        <option value="prix-croissant">Prix croissant</option>
+        <option value="prix-decroissant">Prix décroissant</option>
+      </select>
+    </section>
+
+    <section id="catalogue" class="grille"></section>
+
+    <p id="message-vide" class="message-vide" hidden>Aucun produit ne correspond à votre recherche.</p>
+  </main>
+
+  <footer class="pied">
+    <p>SAKINA — Boutique en ligne</p>
+    <p><a href="suivi.html">Suivre ma commande</a></p>
+  </footer>
+
+     <script src="js/donnees.js"></script>
+  <script src="js/stockage.js"></script>
+  <script src="js/catalogue.js"></script>
+</body>
+</body>
+</html>

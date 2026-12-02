@@ -1,0 +1,9 @@
+node_modules
+*.env
+server/database/*.db
+sauvegarde-*.json
+
+# Variables d'environnement et secrets
+.env
+.env.*
+!.env.example

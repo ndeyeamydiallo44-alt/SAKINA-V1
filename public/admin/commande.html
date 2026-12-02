@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détail de la commande — SAKINA Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <header class="entete-admin">
+    <h1>SAKINA — Admin</h1>
+    <nav class="menu-admin">
+      <a href="index.html">Tableau de bord</a>
+      <a href="commandes.html">Commandes</a>
+    </nav>
+    <button id="bouton-deconnexion" class="bouton-secondaire" type="button">Déconnexion</button>
+  </header>
+
+  <main>
+    <p><a href="commandes.html">← Retour aux commandes</a></p>
+    <h2 id="titre" class="titre-page-admin">Commande</h2>
+
+    <p id="message" class="message-erreur" role="alert" hidden></p>
+
+    <section id="contenu" hidden>
+
+      <div class="indicateur">
+        <h3>Client et livraison</h3>
+        <p id="client"></p>
+        <p id="mode"></p>
+        <p id="adresse"></p>
+        <p id="instructions"></p>
+      </div>
+
+      <div class="indicateur">
+        <h3>Articles</h3>
+        <ul id="lignes"></ul>
+        <p>Total : <strong id="total"></strong></p>
+        <p>Reçu : <strong id="recu"></strong></p>
+        <p>Paiement : <span id="paiement"></span></p>
+        <p>Statut : <strong id="statut"></strong></p>
+      </div>
+
+      <div class="actions">
+        <button id="btn-suivante" class="bouton" type="button"></button>
+        <button id="btn-paiement" class="bouton" type="button">Confirmer le paiement</button>
+        <button id="btn-annuler" class="bouton" type="button" style="background: var(--rouge); color: #fff;">Annuler la commande</button>
+      </div>
+
+      <h3>Historique</h3>
+      <ul id="historique"></ul>
+    </section>
+  </main>
+
+  <script src="../js/donnees.js"></script>
+  <script src="../js/stockage.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/commande-detail.js"></script>
+</body>
+</html>

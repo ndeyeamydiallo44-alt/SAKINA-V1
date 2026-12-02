@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produit — SAKINA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <a href="index.html" class="logo"><h1>SAKINA</h1></a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="panier.html">Panier</a>
+      <a href="suivi.html">Suivre ma commande</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Tout le contenu est rempli par js/produit.js à partir de l'identifiant dans l'adresse -->
+    <article id="produit" class="fiche-produit">
+      <div class="fiche-photo">
+        <div id="photo-produit" class="photo-vide" role="img" aria-label="Photo à venir"></div>
+      </div>
+
+      <div class="fiche-infos">
+        <p class="categorie" id="categorie-produit"></p>
+        <h2 id="nom-produit"></h2>
+        <p class="reference">Référence : <span id="reference-produit"></span></p>
+        <p class="prix" id="prix-produit"></p>
+        <p id="description-produit"></p>
+
+                <div class="choix-taille">
+          <label for="choix-taille">Taille</label>
+          <select id="choix-taille">
+            <option value="">Choisissez une taille...</option>
+          </select>
+        </div>
+        
+        <p id="delai-produit" class="delai" hidden></p>
+
+        <label for="quantite">Quantité</label>
+        <input type="number" id="quantite" min="1" value="1">
+
+        <p id="message-erreur" class="message-erreur" role="alert" hidden></p>
+
+        <button id="bouton-ajouter" class="bouton" type="button" disabled>
+          Ajouter au panier
+        </button>
+
+        <a href="catalogue.html" class="lien-retour">← Retour au catalogue</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="pied">
+    <p>SAKINA — Boutique en ligne</p>
+    <p><a href="suivi.html">Suivre ma commande</a></p>
+  </footer>
+
+  <script src="js/donnees.js"></script>
+  <script src="js/stockage.js"></script>
+  <script src="js/produit.js"></script>
+</body>
+</html>

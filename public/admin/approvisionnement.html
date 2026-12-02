@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approvisionnements — SAKINA Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <header class="entete-admin">
+    <h1>SAKINA — Admin</h1>
+    <button id="bouton-deconnexion" class="bouton-secondaire" type="button">Déconnexion</button>
+  </header>
+
+  <main>
+    <h2 class="titre-admin">Administration</h2>
+
+    <nav class="onglets">
+      <a href="index.html" class="onglet">Tableau de bord</a>
+      <a href="commandes.html" class="onglet">Commandes</a>
+      <a href="produits.html" class="onglet">Produits</a>
+      <a href="stock.html" class="onglet">Stock</a>
+      <a href="approvisionnement.html" class="onglet" aria-current="page">Approvisionnements</a>
+      <a href="finances.html" class="onglet">Finances</a>
+      <a href="reservations.html" class="onglet">Réservations</a>
+      <a href="rapports.html" class="onglet">Rapports</a>
+      <a href="parametres.html" class="onglet">Paramètres</a>
+      <a href="clients.html" class="onglet">Clients</a>
+    </nav>
+
+    <h3 class="titre-page-admin">Demandes d'approvisionnement</h3>
+    <p class="remarque">Le stock physique n'augmente qu'au moment de la réception. Les commandes clients en attente sont signalées dans la colonne « Clients ».</p>
+
+    <p id="message-appro" class="message-erreur" role="alert" hidden></p>
+
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr>
+            <th>Demande</th>
+            <th>Produit</th>
+            <th>Fournisseur</th>
+            <th>Commandé</th>
+            <th>Reçu</th>
+            <th>Reste</th>
+            <th>Coût estimé</th>
+            <th>Délai</th>
+            <th>Statut</th>
+            <th>Clients</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="corps-appro"></tbody>
+      </table>
+    </div>
+
+    <h3 class="titre-page-admin">Nouvelle demande</h3>
+
+    <form id="formulaire-appro" class="formulaire" novalidate>
+      <label for="a-variante">Produit et taille</label>
+      <select id="a-variante"></select>
+
+      <label for="a-fournisseur">Fournisseur</label>
+      <input type="text" id="a-fournisseur" required>
+
+      <label for="a-quantite">Quantité à commander</label>
+      <input type="number" id="a-quantite" min="1" required>
+
+      <label for="a-cout">Coût total estimé (FCFA, facultatif)</label>
+      <input type="number" id="a-cout" min="0">
+
+      <label for="a-delai">Délai de livraison annoncé (en jours)</label>
+      <input type="number" id="a-delai" min="1" required>
+
+      <button type="submit" class="bouton">Créer la demande</button>
+    </form>
+  </main>
+
+  <script src="../js/donnees.js"></script>
+  <script src="../js/stockage.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/approvisionnement-admin.js"></script>
+</body>
+</html>
+
+
+

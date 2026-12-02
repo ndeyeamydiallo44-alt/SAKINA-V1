@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réservations — SAKINA Admin</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+  <header class="entete-admin">
+    <h1>SAKINA — Admin</h1>
+    <button id="bouton-deconnexion" class="bouton-secondaire" type="button">Déconnexion</button>
+  </header>
+
+  <main>
+    <h2 class="titre-admin">Administration</h2>
+
+    <nav class="onglets">
+      <a href="index.html" class="onglet">Tableau de bord</a>
+      <a href="commandes.html" class="onglet">Commandes</a>
+      <a href="produits.html" class="onglet">Produits</a>
+      <a href="stock.html" class="onglet">Stock</a>
+      <a href="approvisionnement.html" class="onglet">Approvisionnements</a>
+      <a href="finances.html" class="onglet">Finances</a>
+      <a href="reservations.html" class="onglet" aria-current="page">Réservations</a>
+      <a href="rapports.html" class="onglet">Rapports</a>
+      <a href="parametres.html" class="onglet">Paramètres</a>
+      <a href="clients.html" class="onglet">Clients</a>
+    </nav>
+
+    <h3 class="titre-page-admin">Réservations en cours</h3>
+    <p class="remarque">Une réservation bloque les quantités pendant 2 heures, le temps que le client paie. Passé ce délai, elle expire et les articles sont libérés automatiquement.</p>
+
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Client</th>
+            <th>Articles réservés</th>
+            <th>Quantité</th>
+            <th>Début</th>
+            <th>Expiration</th>
+            <th>Temps restant</th>
+            <th>Paiement</th>
+          </tr>
+        </thead>
+        <tbody id="corps-reservations"></tbody>
+      </table>
+    </div>
+
+    <h3 class="titre-page-admin">Réservations expirées</h3>
+    <div class="zone-tableau">
+      <table class="tableau-admin">
+        <thead>
+          <tr>
+            <th>Numéro</th>
+            <th>Client</th>
+            <th>Articles</th>
+            <th>Quantité</th>
+            <th>Expirée le</th>
+          </tr>
+        </thead>
+        <tbody id="corps-expirees"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../js/donnees.js"></script>
+  <script src="../js/stockage.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/reservations-admin.js"></script>
+</body>
+</html>
+
